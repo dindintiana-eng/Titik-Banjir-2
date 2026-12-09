@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity, ArrowDownToLine, ArrowRight, BarChart3, CloudRain, Crosshair,
-  Droplets, Map as MapIcon, MapPin, Menu, Search, ShieldCheck, Truck
+  Droplets, Map as MapIcon, MapPin, Menu, MessageCircle, Search, ShieldCheck, Truck
 } from 'lucide-react';
 import AdminPanel from './components/AdminPanel.jsx';
+import BookingCalendar from './components/BookingCalendar.jsx';
 import MapView from './components/MapView.jsx';
 import ReportForm from './components/ReportForm.jsx';
 import { API_BASE, apiRequest } from './lib/api.js';
+import { getAdminWhatsAppLink } from './lib/whatsapp.js';
 
 const initialSummary = {
   total_kejadian: 0,
@@ -38,6 +40,7 @@ function StatCard({ icon: Icon, label, value, suffix, tone }) {
 }
 
 function App() {
+  const adminWhatsAppLink = getAdminWhatsAppLink('Halo Admin, saya ingin bertanya mengenai booking.');
   const [locations, setLocations] = useState([]);
   const [allLocations, setAllLocations] = useState([]);
   const [summary, setSummary] = useState(initialSummary);
@@ -131,6 +134,7 @@ function App() {
           <nav className="hidden items-center gap-7 md:flex">
             <a href="#peta" className="nav-link">Peta risiko</a>
             <a href="#analitik" className="nav-link">Analitik</a>
+            <a href="#kalender" className="nav-link">Kalender</a>
             <a href="#laporan" className="nav-link">Lapor genangan</a>
           </nav>
           <button onClick={() => setShowAdmin((current) => !current)} className="button-secondary !px-3 !py-2.5">
@@ -281,6 +285,8 @@ function App() {
           </div>
         </section>
 
+        <BookingCalendar />
+
         <section id="laporan" className="scroll-mt-6 pt-10">
           <div className="mb-4"><p className="eyebrow">Kolaborasi warga</p><h2 className="mt-1 text-2xl font-semibold tracking-tight text-ink">Laporkan genangan</h2><p className="mt-1 text-sm text-muted">Bantu komunitas dan pelaku usaha mendapatkan informasi yang lebih cepat.</p></div>
           <div className="grid gap-5 lg:grid-cols-[1fr_0.85fr]">
@@ -306,6 +312,27 @@ function App() {
           </div>
         </section>
       </main>
+      {adminWhatsAppLink ? (
+        <a
+          href={adminWhatsAppLink}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat admin melalui WhatsApp"
+          className="fixed bottom-5 right-5 z-20 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#1f9d55] px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#187c43] sm:bottom-7 sm:right-7"
+        >
+          <MessageCircle size={19} /> <span>Chat admin</span>
+        </a>
+      ) : (
+        <button
+          type="button"
+          disabled
+          aria-label="Chat admin belum dikonfigurasi"
+          title="Atur VITE_ADMIN_WHATSAPP di frontend/.env"
+          className="fixed bottom-5 right-5 z-20 inline-flex min-h-12 items-center gap-2 rounded-full bg-slate-400 px-4 py-3 text-sm font-semibold text-white shadow-lg sm:bottom-7 sm:right-7"
+        >
+          <MessageCircle size={19} /> <span>Chat admin</span>
+        </button>
+      )}
       <footer className="border-t border-slate-200 bg-white px-4 py-5 text-center text-xs text-muted">RuangAir · Sistem Informasi Geospasial Balunijuk–Kampak · Utamakan informasi keselamatan resmi.</footer>
     </div>
   );
