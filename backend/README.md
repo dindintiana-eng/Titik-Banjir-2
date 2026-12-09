@@ -4,9 +4,9 @@ REST API Express untuk aplikasi WebGIS Balunijuk–Kampak. Jalankan backend dan 
 
 ## Menyiapkan database dan konfigurasi
 
-1. Import `db_geospasial_banjir (1).sql` ke MySQL 8.4.
-2. Jalankan satu kali migrasi `database/migrations/001_report_moderation.sql`, kemudian `database/migrations/002_admin_managed_incidents.sql`. Migrasi pertama mempertahankan laporan lama sebagai `verified` dan membuat laporan baru berstatus `pending`; migrasi kedua menandai kejadian yang dimasukkan admin tanpa menganggap laporan warga yang dihapus sebagai kejadian admin.
-3. Salin `.env.example` menjadi `.env`, lalu tetapkan kredensial MySQL, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, dan `JWT_SECRET` acak minimal 32 karakter. Login admin memvalidasi `ADMIN_USERNAME` dan `ADMIN_PASSWORD` dari `.env`, bukan tabel akun MySQL. Jangan commit `.env`.
+1. Untuk database baru, import satu kali `../db_geospasial_banjir.sql` ke MySQL 8.4. Dump final sudah berisi kolom moderasi laporan, penanda kejadian admin, indeks, relasi, dan data simulasi. Jangan jalankan file migrasi setelah import.
+2. Untuk database lama yang sudah menggunakan dump sebelumnya, jangan import dump final di atasnya. Jalankan masing-masing satu kali `database/migrations/001_report_moderation.sql` dan `database/migrations/002_admin_managed_incidents.sql`; migrasi pertama mempertahankan laporan lama sebagai `verified` dan membuat laporan baru `pending`, sedangkan migrasi kedua menambahkan penanda kejadian admin.
+3. Salin `.env.example` menjadi `.env`, lalu tetapkan kredensial MySQL dan `JWT_SECRET` acak minimal 32 karakter. Login admin memvalidasi `ADMIN_USERNAME` dan `ADMIN_PASSWORD` dari `.env`, bukan tabel akun MySQL. Nilai contoh `admin` / `change-this-password` hanya untuk demo lokal; backend menolak password demo tersebut saat `NODE_ENV=production`, dan password kuat tetap harus ditetapkan sebelum publikasi. Jangan commit `.env`.
 4. Jalankan `npm install`, kemudian `npm run dev`. API aktif pada `http://localhost:3000`.
 
 ## Endpoint

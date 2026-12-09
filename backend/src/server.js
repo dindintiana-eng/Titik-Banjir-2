@@ -8,6 +8,9 @@ const port = Number(process.env.PORT || 3000);
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
   throw new Error('JWT_SECRET harus diatur dengan minimal 32 karakter.');
 }
+if (process.env.NODE_ENV === 'production' && process.env.ADMIN_PASSWORD === 'change-this-password') {
+  throw new Error('Ganti password demo ADMIN_PASSWORD sebelum menjalankan backend di production.');
+}
 fs.mkdirSync(uploadDirectory, { recursive: true });
 
 const server = app.listen(port, () => {

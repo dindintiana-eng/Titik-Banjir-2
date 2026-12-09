@@ -8,9 +8,13 @@
 -- PHP Version: 8.3.33
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
 SET time_zone = "+00:00";
 
+CREATE DATABASE IF NOT EXISTS `db_geospasial_banjir`
+  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE `db_geospasial_banjir`;
+
+START TRANSACTION;
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -19,6 +23,8 @@ SET time_zone = "+00:00";
 
 --
 -- Database: `db_geospasial_banjir`
+-- Fresh-install dump: includes the report moderation and admin-managed incident columns.
+-- Admin demo login is configured separately in backend/.env, not stored in this database.
 --
 
 -- --------------------------------------------------------
@@ -34,7 +40,8 @@ CREATE TABLE `kejadian_banjir` (
   `kedalaman_cm` decimal(6,2) DEFAULT NULL,
   `durasi_jam` decimal(6,2) DEFAULT NULL,
   `kondisi_jalan` varchar(100) DEFAULT NULL,
-  `keterangan` text
+  `keterangan` text,
+  `dikelola_admin` tinyint NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
@@ -57,16 +64,17 @@ CREATE TABLE `laporan` (
   `tanggal_laporan` date NOT NULL,
   `sumber_laporan` varchar(100) DEFAULT NULL,
   `foto` varchar(255) DEFAULT NULL,
-  `keterangan` text
+  `keterangan` text,
+  `status` enum('pending','verified','rejected') NOT NULL DEFAULT 'pending'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `laporan`
 --
 
-INSERT INTO `laporan` (`id_laporan`, `id_kejadian`, `tanggal_laporan`, `sumber_laporan`, `foto`, `keterangan`) VALUES
-(1, 1, '2026-01-10', 'Observasi simulasi', NULL, 'Laporan contoh'),
-(2, 2, '2026-01-15', 'Observasi simulasi', NULL, 'Laporan contoh');
+INSERT INTO `laporan` (`id_laporan`, `id_kejadian`, `tanggal_laporan`, `sumber_laporan`, `foto`, `keterangan`, `status`) VALUES
+(1, 1, '2026-01-10', 'Observasi simulasi', NULL, 'Laporan contoh', 'verified'),
+(2, 2, '2026-01-15', 'Observasi simulasi', NULL, 'Laporan contoh', 'verified');
 
 -- --------------------------------------------------------
 
@@ -107,7 +115,8 @@ ALTER TABLE `kejadian_banjir`
 --
 ALTER TABLE `laporan`
   ADD PRIMARY KEY (`id_laporan`),
-  ADD KEY `id_kejadian` (`id_kejadian`);
+  ADD KEY `id_kejadian` (`id_kejadian`),
+  ADD KEY `idx_laporan_status_kejadian` (`status`,`id_kejadian`);
 
 --
 -- Indexes for table `lokasi`

@@ -7,9 +7,11 @@ Aplikasi WebGIS ini terdiri dari dua aplikasi terpisah:
 
 ## Menjalankan aplikasi
 
-1. Import [database SQL](./db_geospasial_banjir%20(1).sql) ke MySQL 8.4 dan jalankan satu kali migrasi [status moderasi](./backend/database/migrations/001_report_moderation.sql), lalu [penanda kejadian admin](./backend/database/migrations/002_admin_managed_incidents.sql).
-2. Terminal pertama: buka `backend/`, salin `.env.example` sebagai `.env`, sesuaikan kredensial, jalankan `npm install`, lalu `npm run dev`.
+1. Untuk database baru, import satu kali [dump final](./db_geospasial_banjir.sql) ke MySQL 8.4. Dump ini sudah mencakup skema final dan data simulasi; jangan jalankan migrasi setelah import.
+2. Terminal pertama: buka `backend/`, salin `.env.example` sebagai `.env`, lalu sesuaikan konfigurasi. Akun demo lokal memakai username `admin` dan password `change-this-password`; ganti dengan password kuat sebelum aplikasi dipublikasikan. Backend menolak password demo itu saat `NODE_ENV=production`. Jalankan `npm install`, lalu `npm run dev`.
 3. Terminal kedua: buka `frontend/`, jalankan `npm install`, lalu `npm run dev`.
 4. Buka `http://localhost:5173`. Kredensial admin diatur melalui `ADMIN_USERNAME` dan `ADMIN_PASSWORD` pada `.env` backend.
+
+Jika database lama sudah di-import sebelum dump final tersedia, jangan import dump final di atasnya. Jalankan migrasi lama masing-masing satu kali sesuai [petunjuk backend](./backend/README.md). Login admin dikonfigurasi melalui `.env`, bukan tabel akun pada database.
 
 Rincian endpoint, kebijakan risiko, dan batasan data ada di [dokumentasi backend](./backend/README.md).
